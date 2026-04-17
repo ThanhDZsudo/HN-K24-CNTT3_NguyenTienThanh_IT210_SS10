@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Task</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            width: 320px;
+            padding: 8px;
+        }
+
+        .error {
+            color: #c62828;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .actions {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+<h1>Create New Task</h1>
+
+<form th:action="@{/tasks}" th:object="${taskItem}" method="post">
+    <div class="form-group">
+        <label for="id">Task ID</label>
+        <input id="id" type="text" th:field="*{id}" placeholder="VD: T003">
+        <div class="error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></div>
+    </div>
+
+    <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" type="text" th:field="*{title}" placeholder="Nhập tên công việc">
+        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div>
+
+    <div class="form-group">
+        <label for="deadline">Deadline</label>
+        <input id="deadline" type="date" th:field="*{deadline}">
+        <div class="error" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></div>
+    </div>
+
+    <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" th:field="*{priority}">
+            <option value="">-- Chọn mức độ --</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="btn btn-success btn-sm">Save</button>
+        <a th:href="@{/tasks}" class="btn btn-danger btn-sm">Back to list</a>
+    </div>
+</form>
+</body>
+</html>
+
